@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portal architecture
+- Public pages use TanStack file routes and Query loaders; growing news and events stay in Cloud tables to avoid bundle growth.
+- `src/lib/portal.functions.ts` owns validated RPC operations; authenticated mutations verify `has_role` with the caller's client and retain RLS.
+- `src/lib/portal.server.ts` owns server clients and opaque visitor-cookie region persistence; only published content is exposed publicly.
+- `src/lib/news-ingestion.ts` prepares provider-neutral classification and canonical URL deduplication; uncertain classifications require review and no source is fetched or published automatically yet.
+- Images use CDN asset pointers; uploaded images remain in a private bucket and are served only when linked to published news.
+- Shared navigation and footer live at the root; semantic colors and typography are defined in `src/styles.css` for a consistent editorial identity.

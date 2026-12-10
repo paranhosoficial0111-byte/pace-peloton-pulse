@@ -1,0 +1,1 @@
+CREATE TABLE public.visitor_preferences (id uuid PRIMARY KEY,region text NOT NULL DEFAULT 'Mundo',updated_at timestamptz NOT NULL DEFAULT now()); GRANT ALL ON public.visitor_preferences TO service_role; ALTER TABLE public.visitor_preferences ENABLE ROW LEVEL SECURITY;

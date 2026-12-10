@@ -10,33 +10,226 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as MinhaRegiaoRouteImport } from './routes/minha-regiao'
+import { Route as NoticiasRouteImport } from './routes/noticias'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as EventoIdRouteImport } from './routes/evento.$id'
+import { Route as ModalidadeSportRouteImport } from './routes/modalidade.$sport'
+import { Route as NoticiaIdRouteImport } from './routes/noticia.$id'
+import { Route as ApiNewsImageFileRouteImport } from './routes/api/news-image.$file'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhaRegiaoRoute = MinhaRegiaoRouteImport.update({
+  id: '/minha-regiao',
+  path: '/minha-regiao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasRoute = NoticiasRouteImport.update({
+  id: '/noticias',
+  path: '/noticias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const EventoIdRoute = EventoIdRouteImport.update({
+  id: '/evento/$id',
+  path: '/evento/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModalidadeSportRoute = ModalidadeSportRouteImport.update({
+  id: '/modalidade/$sport',
+  path: '/modalidade/$sport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiaIdRoute = NoticiaIdRouteImport.update({
+  id: '/noticia/$id',
+  path: '/noticia/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNewsImageFileRoute = ApiNewsImageFileRouteImport.update({
+  id: '/api/news-image/$file',
+  path: '/api/news-image/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/calendario': typeof CalendarioRoute
+  '/contato': typeof ContatoRoute
+  '/minha-regiao': typeof MinhaRegiaoRoute
+  '/noticias': typeof NoticiasRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/evento/$id': typeof EventoIdRoute
+  '/modalidade/$sport': typeof ModalidadeSportRoute
+  '/noticia/$id': typeof NoticiaIdRoute
+  '/api/news-image/$file': typeof ApiNewsImageFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/calendario': typeof CalendarioRoute
+  '/contato': typeof ContatoRoute
+  '/minha-regiao': typeof MinhaRegiaoRoute
+  '/noticias': typeof NoticiasRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/evento/$id': typeof EventoIdRoute
+  '/modalidade/$sport': typeof ModalidadeSportRoute
+  '/noticia/$id': typeof NoticiaIdRoute
+  '/api/news-image/$file': typeof ApiNewsImageFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/calendario': typeof CalendarioRoute
+  '/contato': typeof ContatoRoute
+  '/minha-regiao': typeof MinhaRegiaoRoute
+  '/noticias': typeof NoticiasRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/evento/$id': typeof EventoIdRoute
+  '/modalidade/$sport': typeof ModalidadeSportRoute
+  '/noticia/$id': typeof NoticiaIdRoute
+  '/api/news-image/$file': typeof ApiNewsImageFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/calendario'
+    | '/contato'
+    | '/minha-regiao'
+    | '/noticias'
+    | '/privacidade'
+    | '/recuperar-senha'
+    | '/sobre'
+    | '/termos'
+    | '/admin'
+    | '/evento/$id'
+    | '/modalidade/$sport'
+    | '/noticia/$id'
+    | '/api/news-image/$file'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/calendario'
+    | '/contato'
+    | '/minha-regiao'
+    | '/noticias'
+    | '/privacidade'
+    | '/recuperar-senha'
+    | '/sobre'
+    | '/termos'
+    | '/admin'
+    | '/evento/$id'
+    | '/modalidade/$sport'
+    | '/noticia/$id'
+    | '/api/news-image/$file'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/calendario'
+    | '/contato'
+    | '/minha-regiao'
+    | '/noticias'
+    | '/privacidade'
+    | '/recuperar-senha'
+    | '/sobre'
+    | '/termos'
+    | '/_authenticated/admin'
+    | '/evento/$id'
+    | '/modalidade/$sport'
+    | '/noticia/$id'
+    | '/api/news-image/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  CalendarioRoute: typeof CalendarioRoute
+  ContatoRoute: typeof ContatoRoute
+  MinhaRegiaoRoute: typeof MinhaRegiaoRoute
+  NoticiasRoute: typeof NoticiasRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  RecuperarSenhaRoute: typeof RecuperarSenhaRoute
+  SobreRoute: typeof SobreRoute
+  TermosRoute: typeof TermosRoute
+  EventoIdRoute: typeof EventoIdRoute
+  ModalidadeSportRoute: typeof ModalidadeSportRoute
+  NoticiaIdRoute: typeof NoticiaIdRoute
+  ApiNewsImageFileRoute: typeof ApiNewsImageFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +241,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minha-regiao': {
+      id: '/minha-regiao'
+      path: '/minha-regiao'
+      fullPath: '/minha-regiao'
+      preLoaderRoute: typeof MinhaRegiaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias': {
+      id: '/noticias'
+      path: '/noticias'
+      fullPath: '/noticias'
+      preLoaderRoute: typeof NoticiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar-senha': {
+      id: '/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof RecuperarSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/evento/$id': {
+      id: '/evento/$id'
+      path: '/evento/$id'
+      fullPath: '/evento/$id'
+      preLoaderRoute: typeof EventoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modalidade/$sport': {
+      id: '/modalidade/$sport'
+      path: '/modalidade/$sport'
+      fullPath: '/modalidade/$sport'
+      preLoaderRoute: typeof ModalidadeSportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticia/$id': {
+      id: '/noticia/$id'
+      path: '/noticia/$id'
+      fullPath: '/noticia/$id'
+      preLoaderRoute: typeof NoticiaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/news-image/$file': {
+      id: '/api/news-image/$file'
+      path: '/api/news-image/$file'
+      fullPath: '/api/news-image/$file'
+      preLoaderRoute: typeof ApiNewsImageFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  CalendarioRoute: CalendarioRoute,
+  ContatoRoute: ContatoRoute,
+  MinhaRegiaoRoute: MinhaRegiaoRoute,
+  NoticiasRoute: NoticiasRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  RecuperarSenhaRoute: RecuperarSenhaRoute,
+  SobreRoute: SobreRoute,
+  TermosRoute: TermosRoute,
+  EventoIdRoute: EventoIdRoute,
+  ModalidadeSportRoute: ModalidadeSportRoute,
+  NoticiaIdRoute: NoticiaIdRoute,
+  ApiNewsImageFileRoute: ApiNewsImageFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
